@@ -1,14 +1,13 @@
 /**
  * ANIME LORDS - Form Handler
  * Manages member profile data persistence using localStorage
- * Supports clearing inputs, unticking checkboxes, and deselecting radio options
+ * Standard HTML radio button behavior; clearing text inputs and unchecking checkboxes persist cleanly
  */
 
 const STORAGE_KEY = 'animelordsFormData';
 
 /**
  * Save answers from the current page to localStorage
- * Correctly handles clearing text and unticking checkboxes/radios
  * @param {number} page - Current step number (1, 2, or 3)
  */
 function saveAnswers(page) {
@@ -30,7 +29,7 @@ function saveAnswers(page) {
     formData[name] = checkedBoxes.map(cb => cb.value);
   });
 
-  // 3. Radios - save selected value or empty if deselected
+  // 3. Radio buttons - standard behavior: save selected value or empty if none selected
   const radioGroups = new Set();
   form.querySelectorAll('input[type="radio"]').forEach(r => radioGroups.add(r.name));
   radioGroups.forEach(name => {
@@ -57,7 +56,7 @@ function loadAllAnswers() {
 }
 
 /**
- * Load answers for the current page and attach deselect handlers to radios
+ * Load answers for the current page
  * @param {number} page - Current step number (1, 2, or 3)
  */
 function loadAnswers(page) {
@@ -80,43 +79,11 @@ function loadAnswers(page) {
     cb.checked = Array.isArray(saved) && saved.includes(cb.value);
   });
 
-  // Populate and configure radio buttons (with untick / deselect capability)
-  setupDeselectableRadios(page, formData);
-}
-
-/**
- * Configure radio buttons so clicking an already selected radio unchecks it
- * @param {number} page - Current page
- * @param {object} formData - Saved data
- */
-function setupDeselectableRadios(page, formData) {
-  const radios = document.querySelectorAll('input[type="radio"]');
-
+  // Populate radio buttons (standard vanilla radio behavior)
+  const radios = form.querySelectorAll('input[type="radio"]');
   radios.forEach(radio => {
     const savedVal = formData[radio.name];
-    if (savedVal && radio.value === savedVal) {
-      radio.checked = true;
-      radio.dataset.wasChecked = 'true';
-    } else {
-      radio.checked = false;
-      radio.dataset.wasChecked = 'false';
-    }
-
-    // Add click handler for deselecting
-    radio.addEventListener('click', function() {
-      if (this.dataset.wasChecked === 'true') {
-        // Deselect
-        this.checked = false;
-        this.dataset.wasChecked = 'false';
-      } else {
-        // Clear wasChecked on same-named radio siblings
-        document.querySelectorAll(`input[type="radio"][name="${this.name}"]`).forEach(sibling => {
-          sibling.dataset.wasChecked = 'false';
-        });
-        this.dataset.wasChecked = 'true';
-      }
-      saveAnswers(page);
-    });
+    radio.checked = Boolean(savedVal && radio.value === savedVal);
   });
 }
 

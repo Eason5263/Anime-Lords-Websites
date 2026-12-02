@@ -1,32 +1,10 @@
 {
   "tagline": "You've been invited to something different.",
-  "heroHeading": "Anime Lords: Where Passion Meets Community, we also dont hate ",
+  "heroHeading": "We don't just watch anime. We live it.",
   "memberCount": "45 Lords and growing",
   "currentlyWatching": "Jujutsu Kaisen Season 2",
-  "whatsappInviteUrl": "https://chat.whatsapp.com/HC0CVj6xHDN0hoJ98XKWiI",
-  "events": [
-    {
-      "title": "Anime Movie Night: Suzume",
-      "date": "This Saturday",
-      "time": "8:00 PM GMT",
-      "desc": "Join our group stream and live chat as we watch Makoto Shinkai's masterpiece together.",
-      "tag": "Movie Night"
-    },
-    {
-      "title": "Weekly Episode Discussion",
-      "date": "Every Sunday",
-      "time": "7:00 PM GMT",
-      "desc": "Debating this week's episodes, plot twists, and animation quality. Voice chat open to all Lords.",
-      "tag": "Community"
-    },
-    {
-      "title": "Summer Cosplay Showcase",
-      "date": "Submissions close June 30",
-      "time": "All Day",
-      "desc": "Show off your favorite anime fits and cosplay creations. Showcase spots and bragging rights for top entries.",
-      "tag": "Contest"
-    }
-  ],
+  "whatsappInviteUrl": "https://chat.whatsapp.com/IX35W7WyVio6xzRwDRwdDb",
+  "events": [],
   "announcements": [
     {
       "title": "New Member Welcome",
@@ -46,28 +24,28 @@
   ],
   "council": [
     {
-      "name": "Blcvk_Griffin",
+    "name": "Blvck_Griffin",
       "role": "Founder",
-      "bio": "Built Anime Lords from a dream. Perfectionist who refuses to accept anything less than elite.",
-      "initial": "S"
+      "bio": "Built Anime Lords from a dream. Perfectionist who refuses to accept anything less than elite, He is German.",
+      "initial": "G"
     },
     {
       "name": "N/A",
       "role": "Co-Founder",
-      "bio": "Hes dead",
+      "bio": "He's Dead",
       "initial": "K"
     },
     {
       "name": "Nite",
-      "role": "Lore Keeper",
-      "bio": "Master of anime trivia and deep cuts. If it happened in anime, Nite remembers it. The old Man on the moutain",
+      "role": "Old Man On The Mountain",
+      "bio": "Master of anime trivia and deep cuts. If it happened in anime, Nite remembers it.",
       "initial": "N"
     },
     {
       "name": "Eason",
-      "role": "The-rapist",
-      "bio": "He helps group members go through their struggles.",
-      "initial": "E.J"
+      "role": "Therapist",
+      "bio": "The energy of our group. The therapist of our group, former instigator.",
+      "initial": "E"
     },
     {
       "name": "Maestro Musah",

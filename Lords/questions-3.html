@@ -6,8 +6,8 @@
   <title>Community & Hot Takes (3/3) - Anime Lords</title>
   <!-- Google Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
-  <!-- Global Styles (No Tailwind required) -->
-  <link rel="stylesheet" href="style.css">
+  <!-- Global Styles -->
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <div class="questions-page">
@@ -102,6 +102,11 @@
           <textarea id="finalThoughts" name="finalThoughts" placeholder="Any shows everyone should watch, or a message to fellow Lords..."></textarea>
         </div>
 
+        <!-- Privacy notice above Submit button -->
+        <p class="form-privacy-note" style="font-size: 0.85rem; color: var(--muted-text); text-align: center; margin-top: 1.5rem; margin-bottom: -1rem; line-height: 1.5;">
+          🔒 Your answers are emailed to the admins and stored securely in the site's form dashboard, and used only for the community.
+        </p>
+
         <!-- Navigation Buttons -->
         <div class="nav-buttons">
           <button type="button" class="secondary" onclick="goBack()">← Back</button>
@@ -111,7 +116,7 @@
     </div>
   </div>
 
-  <script src="form.js"></script>
+  <script src="js/form.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', function() {
       loadAnswers(3);
@@ -124,7 +129,6 @@
 
     function submitForm() {
       saveAnswers(3);
-      // Proceed to submission and confirmation
       window.location.href = 'thankyou.html';
     }
   </script>

@@ -243,14 +243,38 @@ button.secondary:hover, .btn-secondary:hover {
 }
 
 .btn-whatsapp {
-  background-color: #25d366;
-  color: #0b1e13;
+  background-color: var(--gold-accent);
+  color: var(--dark-bg);
   font-weight: 700;
 }
 
 .btn-whatsapp:hover {
-  background-color: #2ee672;
-  box-shadow: 0 6px 16px rgba(37, 211, 102, 0.3);
+  background-color: var(--gold-hover);
+  box-shadow: 0 6px 16px rgba(201, 168, 76, 0.3);
+}
+
+.empty-events-state {
+  text-align: center;
+  padding: 3rem 1.5rem;
+  background-color: var(--card-dark);
+  border: 1px dashed var(--border-dark);
+  border-radius: 0.75rem;
+  color: var(--muted-text);
+  max-width: 650px;
+  margin: 0 auto;
+}
+
+.empty-events-title {
+  font-size: 1.2rem;
+  color: var(--off-white);
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.empty-events-desc {
+  font-size: 0.95rem;
+  color: var(--muted-text);
+  margin: 0;
 }
 
 .btn-sm {

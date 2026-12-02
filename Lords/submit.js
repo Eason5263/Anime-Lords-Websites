@@ -1,29 +1,26 @@
 /**
  * ANIME LORDS - Submission Handler
- * Handles profile submission via EmailJS (with CC to colleague) and Netlify Forms
- * PDF generation and Google Drive placeholders have been removed
- * Guaranteed timeout prevents permanent spinner; state tracking prevents blank refresh submissions
+ * Submits member profile via EmailJS and Netlify Forms
+ * Success is displayed ONLY if EmailJS or Netlify Form succeeds
+ * Failed submissions display an error state with a working "Try Again" button and preserve localStorage
+ * Redirects to questions-1.html if opened without saved answers
  */
 
 // ============================================
-// EmailJS & Admin Configuration
+// EmailJS Configuration
 // ============================================
 const EMAILJS_SERVICE_ID = 'service_4yusbte';
 const EMAILJS_TEMPLATE_ID = 'template_h8lamvg';
 const EMAILJS_PUBLIC_KEY = 'kVAn-eVzwx3vDBEuG';
-
-// Admin recipient and Colleague CC
 const ADMIN_EMAIL = 'easonjenichia@gmail.com';
-const CC_EMAIL = 'easonjenichia@gmail.com'; // Colleague email for template's CC field
 
-// Submission state flag in sessionStorage/localStorage
+// Submission state flag in sessionStorage
 const SUBMITTED_KEY = 'animelords_profile_already_submitted';
 
 // ============================================
 // Initialization on Page Load
 // ============================================
 document.addEventListener('DOMContentLoaded', function() {
-  // Check if EmailJS is loaded
   if (typeof emailjs !== 'undefined') {
     try {
       emailjs.init(EMAILJS_PUBLIC_KEY);
@@ -37,68 +34,89 @@ document.addEventListener('DOMContentLoaded', function() {
 
 /**
  * Manages submission lifecycle:
- * Prevents submitting blank profiles on page refresh
+ * - Shows success if already submitted in this session (double-submission protection)
+ * - Redirects to questions-1.html if no answers or no name exist
+ * - Otherwise initiates submission
  */
 async function handleSubmissionLifecycle() {
-  const data = getAllAnswers();
   const alreadySubmitted = sessionStorage.getItem(SUBMITTED_KEY) === 'true';
-
-  // If there's no data (refresh or direct visit), or already submitted in this session
-  if (!data || !data.name || alreadySubmitted) {
-    console.log('Submission already processed or no pending answers found.');
-    showSuccessState(alreadySubmitted);
+  if (alreadySubmitted) {
+    showSuccessState(true);
     return;
   }
 
-  // Valid answers exist and not yet submitted: proceed
-  sessionStorage.setItem(SUBMITTED_KEY, 'true');
-  await initiateSubmission(data);
+  const data = getAllAnswers();
+  // If thankyou.html is opened with no saved answers (or no name), redirect to questions-1.html
+  if (!data || !data.name || !data.name.trim()) {
+    window.location.replace('questions-1.html');
+    return;
+  }
+
+  // Valid answers exist: initiate submission
+  await initiateSubmission();
 }
 
 /**
- * Main submission flow with guaranteed timeout
- * Submits to Netlify Forms and EmailJS simultaneously
+ * Submits form data to EmailJS and Netlify Forms
+ * Success requires at least one service to succeed
  */
-async function initiateSubmission(data) {
+async function initiateSubmission() {
+  const data = getAllAnswers();
+  if (!data || !data.name || !data.name.trim()) {
+    window.location.replace('questions-1.html');
+    return;
+  }
+
+  resetToLoadingState();
   updateStepStatus('step1', true); // Processing profile complete
 
-  // Enforce a maximum timeout so the spinner is never stuck
-  const SUBMISSION_TIMEOUT_MS = 6000;
+  let emailSuccess = false;
+  let netlifySuccess = false;
+  let lastError = null;
 
-  try {
-    const submissionPromise = Promise.allSettled([
-      sendEmailNotification(data),
-      submitToNetlifyForms(data)
-    ]);
+  // Run both submissions in parallel
+  const [emailResult, netlifyResult] = await Promise.allSettled([
+    sendEmailNotification(data),
+    submitToNetlifyForms(data)
+  ]);
 
-    const timeoutPromise = new Promise(resolve => {
-      setTimeout(() => resolve('timeout_reached'), SUBMISSION_TIMEOUT_MS);
-    });
+  if (emailResult.status === 'fulfilled' && emailResult.value === true) {
+    emailSuccess = true;
+  } else if (emailResult.status === 'rejected') {
+    lastError = emailResult.reason;
+    console.warn('EmailJS delivery failed:', emailResult.reason);
+  }
 
-    // Race against timeout
-    await Promise.race([submissionPromise, timeoutPromise]);
+  if (netlifyResult.status === 'fulfilled' && netlifyResult.value === true) {
+    netlifySuccess = true;
+  } else if (netlifyResult.status === 'rejected') {
+    if (!lastError) lastError = netlifyResult.reason;
+    console.warn('Netlify form delivery failed:', netlifyResult.reason);
+  }
 
+  // Show success ONLY if at least one of EmailJS or Netlify Form succeeded
+  if (emailSuccess || netlifySuccess) {
     updateStepStatus('step2', true); // Sharing with Council complete
+    sessionStorage.setItem(SUBMITTED_KEY, 'true');
     showSuccessState(false);
-
-    // Clear form answers from localStorage after successful capture
+    // Clear stored answers ONLY after a confirmed success
     clearFormData();
-
-  } catch (err) {
-    console.error('Submission encountered an issue (graceful fallback):', err);
-    updateStepStatus('step2', true);
-    showSuccessState(false);
-    clearFormData();
+  } else {
+    // If both fail: show error state, keep answers in localStorage
+    const msg = (lastError && lastError.message) 
+      ? lastError.message 
+      : 'Both delivery channels could not be reached. Please check your internet connection.';
+    showErrorState(msg);
   }
 }
 
 /**
- * Send profile notification via EmailJS with CC support
+ * Send profile notification via EmailJS
+ * @returns {Promise<boolean>} Whether sending succeeded
  */
 async function sendEmailNotification(data) {
   if (typeof emailjs === 'undefined') {
-    console.info('EmailJS SDK not available, skipping email.');
-    return;
+    throw new Error('EmailJS library not loaded');
   }
 
   const dateStr = new Date().toLocaleDateString('en-US', {
@@ -111,8 +129,6 @@ async function sendEmailNotification(data) {
 
   const templateParams = {
     to_email: ADMIN_EMAIL,
-    cc_email: CC_EMAIL,
-    cc: CC_EMAIL,
     from_name: data.name || 'New Member',
     contact_info: data.contactInfo || 'Not provided',
     submission_date: dateStr,
@@ -121,21 +137,23 @@ async function sendEmailNotification(data) {
     featured_consent: data.featured || 'No'
   };
 
-  try {
-    const res = await emailjs.send(
-      EMAILJS_SERVICE_ID,
-      EMAILJS_TEMPLATE_ID,
-      templateParams
-    );
-    console.log('Email sent successfully:', res.status, res.text);
-  } catch (e) {
-    console.warn('EmailJS delivery error:', e);
-  }
+  const timeoutPromise = new Promise((_, reject) => {
+    setTimeout(() => reject(new Error('Email service request timed out')), 9000);
+  });
+
+  const sendPromise = emailjs.send(
+    EMAILJS_SERVICE_ID,
+    EMAILJS_TEMPLATE_ID,
+    templateParams
+  );
+
+  const res = await Promise.race([sendPromise, timeoutPromise]);
+  return Boolean(res && (res.status === 200 || res.text === 'OK'));
 }
 
 /**
  * Submit to Netlify Forms
- * Ensures submissions are safely stored in Netlify dashboard even if email fails
+ * @returns {Promise<boolean>} Whether form submission succeeded
  */
 async function submitToNetlifyForms(data) {
   const formPayload = new URLSearchParams();
@@ -158,23 +176,22 @@ async function submitToNetlifyForms(data) {
   formPayload.append('finalThoughts', data.finalThoughts || '');
   formPayload.append('summary', formatAnswersSummary(data));
 
-  try {
-    await fetch('/', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: formPayload.toString()
-    });
-    console.log('Netlify form submission sent.');
-  } catch (err) {
-    // Non-blocking for local testing
-    console.info('Netlify submission completed or skipped (running locally):', err);
-  }
+  const timeoutPromise = new Promise((_, reject) => {
+    setTimeout(() => reject(new Error('Netlify form request timed out')), 9000);
+  });
+
+  const fetchPromise = fetch('/', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: formPayload.toString()
+  });
+
+  const res = await Promise.race([fetchPromise, timeoutPromise]);
+  return Boolean(res && res.ok);
 }
 
 /**
  * Update visual step status
- * @param {string} stepId - Element ID ('step1' or 'step2')
- * @param {boolean} completed - Whether complete
  */
 function updateStepStatus(stepId, completed) {
   const stepElement = document.getElementById(stepId);
@@ -188,21 +205,43 @@ function updateStepStatus(stepId, completed) {
       checkmark.innerHTML = '✓';
       checkmark.classList.remove('pending');
     }
+  } else {
+    stepElement.classList.remove('completed');
+    stepElement.classList.add('pending');
+    const checkmark = stepElement.querySelector('.status-check');
+    if (checkmark) {
+      checkmark.innerHTML = '●';
+      checkmark.classList.add('pending');
+    }
   }
 }
 
 /**
+ * Reset UI to loading state (for Try Again)
+ */
+function resetToLoadingState() {
+  const loadingSection = document.getElementById('loadingSection');
+  const successSection = document.getElementById('successSection');
+  const errorSection = document.getElementById('errorSection');
+
+  if (loadingSection) loadingSection.style.display = 'block';
+  if (successSection) successSection.style.display = 'none';
+  if (errorSection) errorSection.style.display = 'none';
+
+  updateStepStatus('step1', false);
+  updateStepStatus('step2', false);
+}
+
+/**
  * Show success state and navigation buttons
- * @param {boolean} wasAlreadyDone - Whether this is a refreshed view
  */
 function showSuccessState(wasAlreadyDone) {
   const loadingSection = document.getElementById('loadingSection');
   const successSection = document.getElementById('successSection');
+  const errorSection = document.getElementById('errorSection');
 
-  if (loadingSection) {
-    loadingSection.style.display = 'none';
-  }
-
+  if (loadingSection) loadingSection.style.display = 'none';
+  if (errorSection) errorSection.style.display = 'none';
   if (successSection) {
     successSection.style.display = 'block';
 
@@ -213,6 +252,25 @@ function showSuccessState(wasAlreadyDone) {
       } else {
         subtextEl.textContent = 'Your member profile has been saved and shared with the Council. Head into the WhatsApp group to say hello and connect with fellow Lords!';
       }
+    }
+  }
+}
+
+/**
+ * Show error state with working Try Again button
+ */
+function showErrorState(errorMessage) {
+  const loadingSection = document.getElementById('loadingSection');
+  const successSection = document.getElementById('successSection');
+  const errorSection = document.getElementById('errorSection');
+
+  if (loadingSection) loadingSection.style.display = 'none';
+  if (successSection) successSection.style.display = 'none';
+  if (errorSection) {
+    errorSection.style.display = 'block';
+    const messageEl = document.getElementById('errorMessageText');
+    if (messageEl) {
+      messageEl.textContent = errorMessage;
     }
   }
 }

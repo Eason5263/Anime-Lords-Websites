@@ -40,12 +40,26 @@ async function loadCommunityContent() {
     const response = await fetch('content.json');
     if (!response.ok) {
       console.warn('content.json fetch returned status:', response.status);
+      renderEmptyEventsFallback();
       return;
     }
     const data = await response.json();
     renderPageContent(data);
   } catch (error) {
-    console.info('Using static fallback community content (fetch error):', error);
+    console.info('Using static fallback community content:', error);
+    renderEmptyEventsFallback();
+  }
+}
+
+function renderEmptyEventsFallback() {
+  const eventsList = document.getElementById('eventsList');
+  if (eventsList && !eventsList.hasChildNodes()) {
+    eventsList.innerHTML = `
+      <div class="empty-events-state">
+        <p class="empty-events-title">No upcoming events scheduled right now.</p>
+        <p class="empty-events-desc">Stay tuned! Watch parties, episode discussions, and community sessions will be announced in the WhatsApp group.</p>
+      </div>
+    `;
   }
 }
 
@@ -71,20 +85,30 @@ function renderPageContent(data) {
 
   // Events / What's Coming Up
   const eventsList = document.getElementById('eventsList');
-  if (eventsList && Array.isArray(data.events) && data.events.length > 0) {
-    eventsList.innerHTML = data.events.map(event => `
-      <div class="event-card">
-        <div>
-          ${event.tag ? `<span class="event-tag">${escapeHtml(event.tag)}</span>` : ''}
-          <h3 class="event-title">${escapeHtml(event.title)}</h3>
-          <p class="event-desc">${escapeHtml(event.desc)}</p>
+  if (eventsList) {
+    if (Array.isArray(data.events) && data.events.length > 0) {
+      eventsList.innerHTML = data.events.map(event => `
+        <div class="event-card">
+          <div>
+            ${event.tag ? `<span class="event-tag">${escapeHtml(event.tag)}</span>` : ''}
+            <h3 class="event-title">${escapeHtml(event.title)}</h3>
+            <p class="event-desc">${escapeHtml(event.desc)}</p>
+          </div>
+          <div class="event-footer">
+            <span>📅 ${escapeHtml(event.date)}</span>
+            ${event.time ? `<span>⏰ ${escapeHtml(event.time)}</span>` : ''}
+          </div>
         </div>
-        <div class="event-footer">
-          <span>📅 ${escapeHtml(event.date)}</span>
-          ${event.time ? `<span>⏰ ${escapeHtml(event.time)}</span>` : ''}
+      `).join('');
+    } else {
+      // Empty-state display when events list is empty
+      eventsList.innerHTML = `
+        <div class="empty-events-state">
+          <p class="empty-events-title">No upcoming events scheduled right now.</p>
+          <p class="empty-events-desc">Stay tuned! Watch parties, episode discussions, and community sessions will be announced in the WhatsApp group.</p>
         </div>
-      </div>
-    `).join('');
+      `;
+    }
   }
 
   // Announcements
@@ -139,6 +163,12 @@ function escapeHtml(text) {
 // Initialize on DOM ready
 document.addEventListener('DOMContentLoaded', function() {
   loadCommunityContent();
+
+  // Set current year dynamically in footer
+  const yearEl = document.getElementById('currentYear');
+  if (yearEl) {
+    yearEl.textContent = new Date().getFullYear();
+  }
 
   // Smooth scroll for anchor links
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {

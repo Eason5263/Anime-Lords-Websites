@@ -6,8 +6,8 @@
   <title>Welcome to the Council - Anime Lords</title>
   <!-- Google Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
-  <!-- Global Styles (No Tailwind needed) -->
-  <link rel="stylesheet" href="style.css">
+  <!-- Global Styles -->
+  <link rel="stylesheet" href="css/style.css">
   <!-- EmailJS CDN -->
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 </head>
@@ -44,7 +44,7 @@
         <h2 class="status-message">Connecting you to the Council</h2>
         <p class="status-subtext">Finalizing your member profile...</p>
 
-        <!-- Clean, truthful steps: No PDF generation, No fake records step -->
+        <!-- Clean steps -->
         <div class="status-steps">
           <div id="step1" class="status-step-item completed">
             <span class="status-check">✓</span>
@@ -61,11 +61,28 @@
         </div>
       </div>
 
-      <!-- Success Section -->
+      <!-- Error Section (Shown ONLY if both EmailJS and Netlify Form fail) -->
+      <div id="errorSection" style="display: none;">
+        <div style="font-size: 3rem; margin-bottom: 1rem; color: #e53e3e;">⚠️</div>
+        <h2 class="status-message">Submission Could Not Complete</h2>
+        <p class="status-subtext" id="errorMessageText">
+          We couldn't reach the servers to record your profile. Don't worry—your answers are still safely saved on your device.
+        </p>
+
+        <div class="button-group">
+          <button type="button" onclick="initiateSubmission()">
+            Try Again
+          </button>
+          <button type="button" class="secondary" onclick="window.location.href='questions-3.html'">
+            Back to Form
+          </button>
+        </div>
+      </div>
+
+      <!-- Success Section (Shown ONLY after confirmed success) -->
       <div id="successSection" style="display: none;">
         <div class="success-icon">✨</div>
         <h2 class="status-message">Welcome to Anime Lords!</h2>
-        <!-- Warm community tone; no application/screening wording -->
         <p class="status-subtext" id="successSubtext">
           Your member profile has been saved and shared with the Council. Head into the WhatsApp group to say hello and connect with fellow Lords!
         </p>
@@ -82,7 +99,7 @@
     </div>
   </div>
 
-  <script src="form.js"></script>
-  <script src="submit.js"></script>
+  <script src="js/form.js"></script>
+  <script src="js/submit.js"></script>
 </body>
 </html>
