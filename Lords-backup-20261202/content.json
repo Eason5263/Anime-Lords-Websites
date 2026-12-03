@@ -1,0 +1,83 @@
+{
+  "tagline": "You've been invited to something different.",
+  "heroHeading": "We don't just watch anime. We live it.",
+  "memberCount": "45 Lords and growing",
+  "currentlyWatching": "Jujutsu Kaisen Season 2",
+  "whatsappInviteUrl": "https://chat.whatsapp.com/HC0CVj6xHDN0hoJ98XKWiI",
+  "events": [],
+  "announcements": [
+    {
+      "title": "New Member Welcome",
+      "desc": "We're excited to welcome our newest Lords! Check out their intros in the group and give them a warm welcome.",
+      "date": "May 3, 2025"
+    },
+    {
+      "title": "Movie Night Poll",
+      "desc": "Vote for next month's anime movie night! We're narrowing it down between three incredible films. Head to the group poll now.",
+      "date": "May 1, 2025"
+    },
+    {
+      "title": "Cosplay Contest Announced",
+      "desc": "Want to show off your cosplay skills? Our summer cosplay contest has officially kicked off! Submissions close June 30th.",
+      "date": "April 28, 2025"
+    }
+  ],
+  "council": [
+    {
+    "name": "Blvck_Griffin",
+      "role": "Founder",
+      "bio": "Built Anime Lords from a dream. Perfectionist who refuses to accept anything less than elite, He is German.",
+      "initial": "G"
+    },
+    {
+      "name": "N/A",
+      "role": "Co-Founder",
+      "bio": "He's Dead",
+      "initial": "K"
+    },
+    {
+      "name": "Nite",
+      "role": "Old Man On The Mountain",
+      "bio": "Master of anime trivia and deep cuts. If it happened in anime, Nite remembers it.",
+      "initial": "N"
+    },
+    {
+      "name": "Eason",
+      "role": "Therapist",
+      "bio": "The energy of our group. The therapist of our group, former instigator.",
+      "initial": "E"
+    },
+    {
+      "name": "Maestro Musah",
+      "role": "Community Mod",
+      "bio": "Keeps the peace and makes sure everyone feels welcome. The heart of Anime Lords.",
+      "initial": "M"
+    }
+  ],
+  "rules": [
+    {
+      "number": 1,
+      "text": "Respect the craft. Every anime, every studio, every creator deserves respect. We don't hate here."
+    },
+    {
+      "number": 2,
+      "text": "Spoilers are the ultimate sin. Always warn before dropping major plot twists. Tag them properly."
+    },
+    {
+      "number": 3,
+      "text": "Keep it real but keep it chill. Hot takes welcome, toxicity is not. There's a difference."
+    },
+    {
+      "number": 4,
+      "text": "No gatekeeping. Whether you're into shounen or josei, mainstream or underground, you belong here."
+    },
+    {
+      "number": 5,
+      "text": "Support each other. Share recommendations, celebrate wins, hype up your favorite shows together."
+    },
+    {
+      "number": 6,
+      "text": "Have fun. We're here because we love anime. Never forget that. Everything else follows."
+    }
+  ]
+}

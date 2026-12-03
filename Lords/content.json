@@ -2,7 +2,18 @@
   "tagline": "You've been invited to something different.",
   "heroHeading": "We don't just watch anime. We live it.",
   "memberCount": "45 Lords and growing",
-  "currentlyWatching": "Jujutsu Kaisen Season 2",
+  "currentlyWatching": [
+    "The vermillion mask",
+    "The exiled heavy knight",
+    "The world's strongest witch",
+    "The Laid-Off Cheat-Granting Mage",
+    "Super Psychic Policeman Chojo",
+    "So What's Wrong with Getting Reborn as a Goblin?",
+    "I'm Dating a Dark Summoner (Ecchi)",
+    "Tank chair",
+    "Overgeared",
+    "Reborn as a Space Mercenary"
+  ],
   "whatsappInviteUrl": "https://chat.whatsapp.com/HC0CVj6xHDN0hoJ98XKWiI",
   "events": [],
   "announcements": [
