@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Anime Journey (2/3) - Anime Lords</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+  <!-- Global Styles -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="questions-page">
+    <div class="container">
+      <!-- Header -->
+      <div class="page-header" style="text-align: center; margin-bottom: 2rem;">
+        <a href="index.html" class="header-logo" style="text-decoration: none; display: inline-block; margin-bottom: 0.5rem;">ANIME LORDS</a>
+        <h2 style="font-size: 1.6rem; color: #e8e8f0; margin-bottom: 0.25rem;">Member Profile</h2>
+        <p style="font-size: 0.95rem; color: #b0b0b8;">Your tastes, history, and viewing style</p>
+
+        <!-- Progress Indicator (Step 2 of 3) -->
+        <div class="progress-container" style="max-width: 620px; margin: 1.5rem auto 0;">
+          <div class="progress-text">Step 2 of 3: Your Anime Journey</div>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" style="width: 66%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <form id="questionsForm" class="form-container fade-in">
+        <!-- Question 6: Years watching anime -->
+        <div class="form-group">
+          <label for="yearsWatching">How many years have you been watching anime?</label>
+          <input type="number" id="yearsWatching" name="yearsWatching" placeholder="e.g., 5" min="0" max="80">
+        </div>
+
+        <!-- Question 7: Anime origin story -->
+        <div class="form-group">
+          <label for="originStory">What's your anime origin story? What got you started?</label>
+          <p class="field-hint">The first show you fell in love with, or the moment that hooked you.</p>
+          <textarea id="originStory" name="originStory" placeholder="Share your story..."></textarea>
+        </div>
+
+        <!-- Question 8: Classic vs newer -->
+        <div class="form-group">
+          <label>Do you prefer classic or newer era anime?</label>
+          <div class="inline-options">
+            <label class="option-label">
+              <input type="radio" name="classicVsNew" value="Classic"> Classic Era (80s, 90s, early 2000s)
+            </label>
+            <label class="option-label">
+              <input type="radio" name="classicVsNew" value="Modern"> Modern Era (2010s to present)
+            </label>
+            <label class="option-label">
+              <input type="radio" name="classicVsNew" value="Both"> Both equally - greatness transcends eras
+            </label>
+          </div>
+        </div>
+
+        <!-- Question 9: Favorite studio -->
+        <div class="form-group">
+          <label for="favoriteStudio">Favorite animation studio or creator?</label>
+          <input type="text" id="favoriteStudio" name="favoriteStudio" placeholder="e.g., MAPPA, ufotable, Bones, Madhouse, KyoAni, Ghibli">
+        </div>
+
+        <!-- Question 10: Watch style (checkbox) -->
+        <div class="form-group">
+          <label>How do you typically watch anime? (Select all that apply)</label>
+          <div class="inline-options">
+            <label class="option-label">
+              <input type="checkbox" name="watchStyle" value="Binge-watch"> Binge-watch entire completed series
+            </label>
+            <label class="option-label">
+              <input type="checkbox" name="watchStyle" value="Follow weekly"> Follow seasonal anime weekly
+            </label>
+            <label class="option-label">
+              <input type="checkbox" name="watchStyle" value="Rewatch"> Comfort rewatch old favorites
+            </label>
+            <label class="option-label">
+              <input type="checkbox" name="watchStyle" value="Group watch"> Watch with friends / online groups
+            </label>
+          </div>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="nav-buttons">
+          <button type="button" class="secondary" onclick="goBack()">← Back</button>
+          <button type="button" onclick="nextPage()">Next: Hot Takes & Community →</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/form.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      loadAnswers(2);
+    });
+
+    function goBack() {
+      saveAnswers(2);
+      window.location.href = 'questions-1.html';
+    }
+
+    function nextPage() {
+      saveAnswers(2);
+      window.location.href = 'questions-3.html';
+    }
+  </script>
+</body>
+</html>

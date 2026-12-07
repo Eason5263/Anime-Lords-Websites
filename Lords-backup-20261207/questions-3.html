@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Community & Hot Takes (3/3) - Anime Lords</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+  <!-- Global Styles -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="questions-page">
+    <div class="container">
+      <!-- Header -->
+      <div class="page-header" style="text-align: center; margin-bottom: 2rem;">
+        <a href="index.html" class="header-logo" style="text-decoration: none; display: inline-block; margin-bottom: 0.5rem;">ANIME LORDS</a>
+        <h2 style="font-size: 1.6rem; color: #e8e8f0; margin-bottom: 0.25rem;">Member Profile</h2>
+        <p style="font-size: 0.95rem; color: #b0b0b8;">Community participation & hot takes</p>
+
+        <!-- Progress Indicator (Step 3 of 3) -->
+        <div class="progress-container" style="max-width: 620px; margin: 1.5rem auto 0;">
+          <div class="progress-text">Step 3 of 3: Community & Hot Takes</div>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" style="width: 100%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <form id="questionsForm" class="form-container fade-in">
+        <!-- Question 11: Participate in events -->
+        <div class="form-group">
+          <label>Would you like to participate in community watch parties and discussions?</label>
+          <div class="inline-options">
+            <label class="option-label">
+              <input type="radio" name="participateEvents" value="Yes"> Yes, count me in for events and watch parties!
+            </label>
+            <label class="option-label">
+              <input type="radio" name="participateEvents" value="Sometimes"> Sometimes, when my schedule allows
+            </label>
+            <label class="option-label">
+              <input type="radio" name="participateEvents" value="Just Lurking"> Just here to lurk and read recommendations
+            </label>
+          </div>
+        </div>
+
+        <!-- Question 12: Anime hot take -->
+        <div class="form-group">
+          <label for="hotTake">Give us your hottest anime take</label>
+          <p class="field-hint">A controversial opinion, an overrated show, or an underrated masterpiece. Don't hold back!</p>
+          <textarea id="hotTake" name="hotTake" placeholder="Speak your truth..."></textarea>
+        </div>
+
+        <!-- Question 13: Other interests (checkbox) -->
+        <div class="form-group">
+          <label>Other passions besides anime (Select all that apply)</label>
+          <div class="inline-options">
+            <label class="option-label">
+              <input type="checkbox" name="interests" value="Manga / Manhwa / Light Novels"> Manga / Manhwa / Light Novels
+            </label>
+            <label class="option-label">
+              <input type="checkbox" name="interests" value="Gaming"> Gaming
+            </label>
+            <label class="option-label">
+              <input type="checkbox" name="interests" value="Digital Art / Animation"> Digital Art / Animation
+            </label>
+            <label class="option-label">
+              <input type="checkbox" name="interests" value="Music / OSTs / J-Pop"> Music / OSTs / J-Pop
+            </label>
+            <label class="option-label">
+              <input type="checkbox" name="interests" value="Cosplay"> Cosplay & Conventions
+            </label>
+            <label class="option-label">
+              <input type="checkbox" name="interests" value="Writing / Video Essays"> Writing / Video Essays
+            </label>
+          </div>
+        </div>
+
+        <!-- Question 14: Consent wording on the "feature me" question -->
+        <div class="form-group">
+          <label>Would you like to be featured in our community member spotlight?</label>
+          
+          <!-- Explicit Consent Wording -->
+          <div class="consent-notice">
+            <strong>Consent & Transparency:</strong> By choosing "Yes, feature me", you agree that your name, favorite anime, genres, and anime hot take may be showcased on our public community website and in our WhatsApp announcements. Your private contact details (email or phone) will <em>never</em> be shared publicly.
+          </div>
+
+          <div class="inline-options">
+            <label class="option-label">
+              <input type="radio" name="featured" value="Yes"> Yes, feature me (I consent to sharing my profile highlights with the community)
+            </label>
+            <label class="option-label">
+              <input type="radio" name="featured" value="No"> Keep me low-key (Keep my profile private to group admins only)
+            </label>
+          </div>
+        </div>
+
+        <!-- Question 15: Final thoughts -->
+        <div class="form-group">
+          <label for="finalThoughts">Any recommendations or shout-outs for the group?</label>
+          <textarea id="finalThoughts" name="finalThoughts" placeholder="Any shows everyone should watch, or a message to fellow Lords..."></textarea>
+        </div>
+
+        <!-- Privacy notice above Submit button -->
+        <p class="form-privacy-note" style="font-size: 0.85rem; color: var(--muted-text); text-align: center; margin-top: 1.5rem; margin-bottom: -1rem; line-height: 1.5;">
+          🔒 Your answers are emailed to the admins and stored securely in the site's form dashboard, and used only for the community.
+        </p>
+
+        <!-- Navigation Buttons -->
+        <div class="nav-buttons">
+          <button type="button" class="secondary" onclick="goBack()">← Back</button>
+          <button type="button" onclick="submitForm()">Submit Profile ✨</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/form.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      loadAnswers(3);
+    });
+
+    function goBack() {
+      saveAnswers(3);
+      window.location.href = 'questions-2.html';
+    }
+
+    function submitForm() {
+      saveAnswers(3);
+      window.location.href = 'thankyou.html';
+    }
+  </script>
+</body>
+</html>

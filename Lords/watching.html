@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Currently Watching - Anime Lords</title>
+  <meta name="description" content="Anime currently watched by the Anime Lords community plus curated watchlists.">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+  <!-- Global Styles -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="theme-watching" data-page="watching">
+  <div id="siteHeader"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container fade-in">
+        <h1>Currently Watching</h1>
+        <p class="page-subtitle">Shows on the community radar right now — browse the lineup below.</p>
+      </div>
+    </section>
+
+    <!-- Poster Carousel Section -->
+    <!-- Approved poster images go in images/ and can be linked via an optional "image" field on items in content.json -->
+    <section class="content-section" aria-labelledby="carouselHeading">
+      <div class="container">
+        <h2 class="sr-only" id="carouselHeading">Currently Watching Poster Carousel</h2>
+        <div class="carousel-wrapper" id="watchingCarousel" tabindex="0" aria-roledescription="carousel" aria-label="Currently Watching Titles">
+          <div class="carousel-controls-bar" id="carouselControlsBar">
+            <div class="carousel-status" id="carouselStatus"></div>
+            <div class="carousel-buttons">
+              <button type="button" class="secondary carousel-btn" id="carouselPrevBtn" aria-label="Previous anime">← Prev</button>
+              <button type="button" class="secondary carousel-btn" id="carouselNextBtn" aria-label="Next anime">Next →</button>
+            </div>
+          </div>
+
+          <div class="carousel-viewport" id="watchingCarouselViewport">
+            <div class="carousel-track" id="watchingCarouselTrack"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Beginner & Returning Watchlists -->
+    <section class="content-section" aria-label="Curated Watchlists">
+      <div class="container">
+        <div class="watchlist-columns">
+          <section class="watchlist-panel" aria-labelledby="beginnerHeading">
+            <h2 id="beginnerHeading">Beginner Watchlist</h2>
+            <div id="beginnerWatchlist"></div>
+          </section>
+
+          <section class="watchlist-panel" aria-labelledby="returningHeading">
+            <h2 id="returningHeading">Returning to Anime</h2>
+            <div id="returningWatchlist"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteFooter"></div>
+
+  <script src="js/layout.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 {
   "tagline": "You've been invited to something different.",
-  "heroHeading": "We don't just watch anime. We live it.",
+  "heroHeading": "Lets Socialize, Watch Anime, and Build a Community!",
   "memberCount": "45 Lords and growing",
   "currentlyWatching": [
     "The vermillion mask",
@@ -90,5 +90,7 @@
       "number": 6,
       "text": "Have fun. We're here because we love anime. Never forget that. Everything else follows."
     }
-  ]
+  ],
+  "beginnerWatchlist": [],
+  "returningToAnime": []
 }

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Events &amp; Announcements - Anime Lords</title>
+  <meta name="description" content="Latest announcements and upcoming community events from Anime Lords.">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+  <!-- Global Styles -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="theme-events" data-page="events">
+  <div id="siteHeader"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container fade-in">
+        <h1>Events &amp; Announcements</h1>
+        <p class="page-subtitle">Stay caught up with Council updates and upcoming community watch nights.</p>
+
+        <div class="tab-switcher" role="tablist" aria-label="Updates view">
+          <button
+            type="button"
+            class="tab-btn active"
+            id="tabAnnouncements"
+            role="tab"
+            aria-selected="true"
+            aria-controls="panelAnnouncements"
+            data-tab="announcements">
+            Announcements
+          </button>
+          <button
+            type="button"
+            class="tab-btn"
+            id="tabEvents"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panelEvents"
+            tabindex="-1"
+            data-tab="events">
+            Events
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <div class="container">
+        <!-- Announcements Panel (Shown by default) -->
+        <div
+          id="panelAnnouncements"
+          class="tab-panel"
+          role="tabpanel"
+          aria-labelledby="tabAnnouncements"
+          data-panel="announcements">
+          <div class="announcements-grid" id="announcementsList"></div>
+        </div>
+
+        <!-- Events Panel -->
+        <div
+          id="panelEvents"
+          class="tab-panel"
+          role="tabpanel"
+          aria-labelledby="tabEvents"
+          data-panel="events"
+          hidden>
+          <div class="events-grid" id="eventsList"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteFooter"></div>
+
+  <script src="js/layout.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

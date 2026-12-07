@@ -9,20 +9,21 @@
   <!-- Global Styles -->
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-  <div class="questions-page">
+<body class="theme-introduce" data-page="introduce">
+  <div id="siteHeader"></div>
+
+  <main class="questions-page">
     <div class="container">
       <!-- Header -->
-      <div class="page-header" style="text-align: center; margin-bottom: 2rem;">
-        <a href="index.html" class="header-logo" style="text-decoration: none; display: inline-block; margin-bottom: 0.5rem;">ANIME LORDS</a>
-        <h2 style="font-size: 1.6rem; color: #e8e8f0; margin-bottom: 0.25rem;">Member Profile</h2>
-        <p style="font-size: 0.95rem; color: #b0b0b8;">Introduce yourself to the Council and fellow Lords</p>
+      <div class="page-header-intro">
+        <h1 class="form-page-title">Member Profile</h1>
+        <p class="form-page-subtitle">Introduce yourself to the Council and fellow Lords</p>
 
         <!-- Progress Indicator (Step 1 of 3) -->
-        <div class="progress-container" style="max-width: 620px; margin: 1.5rem auto 0;">
+        <div class="progress-container">
           <div class="progress-text">Step 1 of 3: The Basics</div>
           <div class="progress-bar-bg">
-            <div class="progress-bar-fill" style="width: 33%;"></div>
+            <div class="progress-bar-fill progress-fill-33"></div>
           </div>
         </div>
       </div>
@@ -114,8 +115,11 @@
         </div>
       </form>
     </div>
-  </div>
+  </main>
 
+  <div id="siteFooter"></div>
+
+  <script src="js/layout.js"></script>
   <script src="js/form.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', function() {

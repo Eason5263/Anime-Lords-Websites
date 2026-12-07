@@ -11,7 +11,9 @@
   <!-- EmailJS CDN -->
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 </head>
-<body>
+<body class="theme-introduce" data-page="introduce">
+  <div id="siteHeader"></div>
+
   <!-- Hidden Netlify Form Definition (Ensures Netlify Forms detects and records submissions) -->
   <form name="anime-lords-profile" method="POST" data-netlify="true" netlify netlify-honeypot="bot-field" hidden>
     <input type="hidden" name="form-name" value="anime-lords-profile">
@@ -34,14 +36,14 @@
     <input type="text" name="summary">
   </form>
 
-  <div class="thankyou-container">
+  <main class="thankyou-container">
     <div class="thankyou-content">
       <!-- Logo -->
-      <a href="index.html" class="logo-title" style="text-decoration: none; display: inline-block;">ANIME LORDS</a>
+      <a href="index.html" class="logo-title">ANIME LORDS</a>
 
       <!-- Loading Section -->
       <div id="loadingSection">
-        <h2 class="status-message">Connecting you to the Council</h2>
+        <h1 class="status-message">Connecting you to the Council</h1>
         <p class="status-subtext">Finalizing your member profile...</p>
 
         <!-- Clean steps -->
@@ -56,14 +58,14 @@
           </div>
         </div>
 
-        <div style="display: flex; justify-content: center; margin: 1.5rem 0;">
+        <div class="spinner-wrapper">
           <div class="spinner"></div>
         </div>
       </div>
 
       <!-- Error Section (Shown ONLY if both EmailJS and Netlify Form fail) -->
       <div id="errorSection" style="display: none;">
-        <div style="font-size: 3rem; margin-bottom: 1rem; color: #e53e3e;">⚠️</div>
+        <div class="error-icon">⚠️</div>
         <h2 class="status-message">Submission Could Not Complete</h2>
         <p class="status-subtext" id="errorMessageText">
           We couldn't reach the servers to record your profile. Don't worry—your answers are still safely saved on your device.
@@ -88,7 +90,7 @@
         </p>
 
         <div class="button-group">
-          <button onclick="goToWhatsApp()" class="btn-whatsapp">
+          <button onclick="goToWhatsApp()">
             <span>💬</span> Join / Return to WhatsApp Group
           </button>
           <button class="secondary" onclick="goToMainSite()">
@@ -97,8 +99,11 @@
         </div>
       </div>
     </div>
-  </div>
+  </main>
 
+  <div id="siteFooter"></div>
+
+  <script src="js/layout.js"></script>
   <script src="js/form.js"></script>
   <script src="js/submit.js"></script>
 </body>
