@@ -285,6 +285,20 @@ function goToMainSite() {
 /**
  * Navigate to WhatsApp
  */
-function goToWhatsApp() {
-  window.location.href = 'https://chat.whatsapp.com/IX35W7WyVio6xzRwDRwdDb';
+async function goToWhatsApp() {
+  try {
+    const response = await fetch('content.json');
+    if (!response.ok) {
+      window.location.href = 'index.html';
+      return;
+    }
+    const data = await response.json();
+    if (data && typeof data.whatsappInviteUrl === 'string' && data.whatsappInviteUrl.trim()) {
+      window.location.href = data.whatsappInviteUrl.trim();
+      return;
+    }
+  } catch (error) {
+    console.warn('Could not load content.json for WhatsApp invite URL:', error);
+  }
+  window.location.href = 'index.html';
 }

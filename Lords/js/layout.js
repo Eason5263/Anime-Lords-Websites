@@ -4,7 +4,7 @@
  */
 
 (function() {
-  const DEFAULT_WHATSAPP_URL = 'https://chat.whatsapp.com/HC0CVj6xHDN0hoJ98XKWiI';
+  const DEFAULT_WHATSAPP_URL = 'index.html';
 
   const NAV_ITEMS = [
     { id: 'home', label: 'Home', href: 'index.html' },
