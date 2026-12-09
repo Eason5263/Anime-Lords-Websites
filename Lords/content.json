@@ -28,8 +28,8 @@
       "date": "May 1, 2025"
     },
     {
-      "title": "Cosplay Contest Announced",
-      "desc": "Want to show off your cosplay skills? Our summer cosplay contest has officially kicked off! Submissions close June 30th.",
+      "title": "Avengers Doomsday ",
+      "desc": "As Doomsday approaches, we are thrilled to announce our next big event: Avengers Doomsday!, Join some of us as we go to the cinema to watch the latest Avengers movie. It's going to be an epic experience you won't want to miss!",
       "date": "April 28, 2025"
     }
   ],
@@ -91,6 +91,39 @@
       "text": "Have fun. We're here because we love anime. Never forget that. Everything else follows."
     }
   ],
-  "beginnerWatchlist": [],
+  "beginnerWatchlist": [{
+    "text": "Highschool DxD"
+  }
+,
+  {
+    "text": "Attack on Titan"
+  },
+  {
+    "text": "One Piece"
+  },
+  {
+    "text": "My Hero Academia"
+  },
+  {
+    "text": "Demon Slayer"
+  },
+  {
+    "text": "Naruto"
+  },
+  {
+    "text": "Dragon Ball Z"
+  },
+  {
+    "text": "Death Note"
+  },
+  {
+    "text": "Fullmetal Alchemist: Brotherhood"
+  },
+  {
+    "text": "Sword Art Online"
+  },
+{
+    "text": "Highschool Of The Dead"
+  }],
   "returningToAnime": []
 }
