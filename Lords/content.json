@@ -88,7 +88,7 @@
     },
     {
       "number": 6,
-      "text": "Have fun. We're here because we love anime. Never forget that. Everything else follows."
+      "text": "Have fun. We're here because we love anime. Never forget that. Everything else follows.Joe_Blvck is evil"
     }
   ],
   "beginnerWatchlist": [{
@@ -125,5 +125,24 @@
 {
     "text": "Highschool Of The Dead"
   }],
-  "returningToAnime": []
+  "returningToAnime": [],
+  "quotes": [
+    {
+      "text": "Even a quiet evening can feel like an adventure when friends gather to share a story.",
+      "source": "Eason"
+    },
+    {
+      "text": "Dont be Gay, be a Like Me",
+      "source": "Eason"
+    },
+
+    {
+      "text": "Nuke Japan",
+      "source": "Slug"
+    },
+    {
+      "text": "A Diamond is a piece of coal that did not quit under pressure. or something like that.",
+      "source": "Joe_Blvck"
+    }
+  ]
 }
