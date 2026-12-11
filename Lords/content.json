@@ -88,7 +88,7 @@
     },
     {
       "number": 6,
-      "text": "Have fun. We're here because we love anime. Never forget that. Everything else follows."
+      "text": "Have fun. We're here because we love anime. Never forget that. Everything else follows.Joe_Blvck is evil"
     }
   ],
   "beginnerWatchlist": [{
@@ -125,5 +125,45 @@
 {
     "text": "Highschool Of The Dead"
   }],
-  "returningToAnime": []
+  "returningToAnime": [],
+  "quotes": [
+    {
+      "text": "Even a quiet evening can feel like an adventure when friends gather to share a story.",
+      "source": "Eason"
+    },
+    {
+      "text": "Dont be Gay, be a Like Me",
+      "source": "Eason"
+    },
+    {"text": "Maybe you should give up, maybe you should keep going, just know life is short, ",
+      "source": "Nite"
+    },
+    {
+      "text": "Nuke Japan",
+      "source": "Slug"
+    },
+    {"text": "Every dead body on Mt. Everest was once a highly motivated person, so… maybe calm down.",
+      "source": "Slug"
+    },
+    {"text": "Chale anor get babe oooo.",
+      "source": "Leo"
+    },
+    {"text":"where is your sword?"
+      ,"source":"Leo"
+    },
+    {"text": "A seed grows in darkness, but it needs light to bloom. So too do we need challenges to grow, but support to thrive.",
+      "source": "Nite"
+    },
+    {"text": "Sometimes the best stories are the ones we create together, not just the ones we watch.",
+      "source": "Maestro Musah"
+  },
+    {
+      "text": "The Moon Doesnt Compete with the Sun, they both shine in their own time.",
+      "source": "Quote Guy jnr"
+    },
+    {
+      "text": "A Diamond is a piece of coal that did not quit under pressure. or something like that.",
+      "source": "Joe_Blvck"
+    }
+  ]
 }
