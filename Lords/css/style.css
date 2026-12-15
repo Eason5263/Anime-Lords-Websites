@@ -1613,7 +1613,158 @@ footer {
 }
 
 /* ========================================
-   12. UTILITIES & ANIMATIONS
+   12. DAILY QUOTE STRIP & MODAL
+   ======================================== */
+body.modal-open {
+  overflow: hidden;
+}
+
+.daily-quote-strip[hidden],
+.daily-quote-close[hidden],
+.daily-quote-countdown[hidden] {
+  display: none;
+}
+
+.daily-quote-strip {
+  background-color: var(--surface);
+  color: var(--text-on-surface);
+  border-bottom: 2px solid var(--accent);
+  padding: 0.8rem 0;
+}
+
+.daily-quote-strip-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+
+.daily-quote-badge {
+  display: inline-block;
+  background-color: var(--accent);
+  color: var(--text-on-accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.75px;
+  padding: 0.25rem 0.65rem;
+  border-radius: 0.35rem;
+  flex-shrink: 0;
+}
+
+.daily-quote-strip-content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.65rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.daily-quote-strip-text {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-on-surface);
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.daily-quote-strip-source {
+  font-style: normal;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--muted-on-surface);
+  overflow-wrap: break-word;
+}
+
+.daily-quote-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background-color: var(--overlay-bg);
+  backdrop-filter: blur(4px);
+  animation: fadeIn 0.28s ease-out;
+}
+
+.daily-quote-dialog {
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background-color: var(--surface);
+  color: var(--text-on-surface);
+  border: 2px solid var(--accent);
+  border-radius: 1rem;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  box-shadow: 0 20px 44px var(--shadow-color);
+  animation: fadeIn 0.3s ease-out;
+}
+
+.daily-quote-dialog:focus {
+  outline: none;
+}
+
+.daily-quote-dialog-title {
+  display: inline-block;
+  background-color: var(--accent);
+  color: var(--text-on-accent);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 0.3rem 0.85rem;
+  border-radius: 0.4rem;
+  margin-bottom: 1.25rem;
+}
+
+.daily-quote-dialog-text {
+  font-size: 1.2rem;
+  line-height: 1.55;
+  font-weight: 600;
+  color: var(--text-on-surface);
+  margin: 0 0 0.85rem;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.daily-quote-dialog-source {
+  display: block;
+  font-style: normal;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--muted-on-surface);
+  margin-bottom: 1.5rem;
+  overflow-wrap: break-word;
+}
+
+.daily-quote-dialog-actions {
+  margin-top: 1.25rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 44px;
+}
+
+.daily-quote-countdown {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--muted-on-surface);
+}
+
+.daily-quote-close {
+  min-width: 140px;
+}
+
+/* ========================================
+   13. UTILITIES & ANIMATIONS
    ======================================== */
 .sr-only {
   position: absolute;
@@ -1640,13 +1791,15 @@ footer {
   html {
     scroll-behavior: auto;
   }
-  .fade-in {
+  .fade-in,
+  .daily-quote-overlay,
+  .daily-quote-dialog {
     animation: none;
   }
 }
 
 /* ========================================
-   13. RESPONSIVE BREAKPOINTS (Usable at 360px+)
+   14. RESPONSIVE BREAKPOINTS (Usable at 360px+)
    ======================================== */
 @media (max-width: 860px) {
   .hamburger {
@@ -1661,6 +1814,20 @@ footer {
 }
 
 @media (max-width: 600px) {
+  .daily-quote-strip-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
+  }
+
+  .daily-quote-dialog {
+    padding: 1.5rem 1.15rem;
+  }
+
+  .daily-quote-dialog-text {
+    font-size: 1.08rem;
+  }
+
   h1 {
     font-size: 2rem;
   }

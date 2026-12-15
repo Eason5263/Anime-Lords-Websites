@@ -171,8 +171,19 @@
     }
   }
 
+  const DAILY_QUOTE_PAGES = ['home', 'events', 'council', 'watching'];
+
+  function loadDailyQuoteScript(activePage) {
+    if (!DAILY_QUOTE_PAGES.includes(activePage)) return;
+    if (document.querySelector('script[src="js/daily-quote.js"]')) return;
+    const script = document.createElement('script');
+    script.src = 'js/daily-quote.js';
+    document.body.appendChild(script);
+  }
+
   document.addEventListener('DOMContentLoaded', function() {
     renderSharedLayout();
+    loadDailyQuoteScript(detectCurrentPage());
     // If main.js is not loaded on this page (e.g. form pages), sync WhatsApp links directly
     if (typeof window.ANIME_LORDS_MAIN_LOADED === 'undefined') {
       syncWhatsAppLinksFromContent();
