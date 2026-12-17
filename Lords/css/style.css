@@ -1619,9 +1619,7 @@ body.modal-open {
   overflow: hidden;
 }
 
-.daily-quote-strip[hidden],
-.daily-quote-close[hidden],
-.daily-quote-countdown[hidden] {
+.daily-quote-strip[hidden] {
   display: none;
 }
 
@@ -1744,12 +1742,12 @@ body.modal-open {
   overflow-wrap: break-word;
 }
 
-.daily-quote-dialog-actions {
-  margin-top: 1.25rem;
+.daily-quote-autoclose {
+  margin-top: 1.35rem;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
   align-items: center;
-  min-height: 44px;
+  gap: 0.55rem;
 }
 
 .daily-quote-countdown {
@@ -1759,8 +1757,29 @@ body.modal-open {
   color: var(--muted-on-surface);
 }
 
-.daily-quote-close {
-  min-width: 140px;
+.daily-quote-progress-track {
+  width: 100%;
+  height: 5px;
+  background-color: var(--border-on-surface);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.daily-quote-progress-fill {
+  width: 100%;
+  height: 100%;
+  background-color: var(--accent);
+  transform-origin: left center;
+  animation: dailyQuoteDrain var(--daily-quote-duration, 7s) linear forwards;
+}
+
+.daily-quote-dialog.is-paused .daily-quote-progress-fill {
+  animation-play-state: paused;
+}
+
+@keyframes dailyQuoteDrain {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
 }
 
 /* ========================================
@@ -1793,8 +1812,12 @@ body.modal-open {
   }
   .fade-in,
   .daily-quote-overlay,
-  .daily-quote-dialog {
+  .daily-quote-dialog,
+  .daily-quote-progress-fill {
     animation: none;
+  }
+  .daily-quote-progress-track {
+    display: none;
   }
 }
 

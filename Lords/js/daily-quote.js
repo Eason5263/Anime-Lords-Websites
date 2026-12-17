@@ -4,8 +4,11 @@
  * Never runs on form/thank-you pages. Collects no IP addresses and sends no data anywhere.
  */
 
-// Seconds before the pop-up close button appears and Escape is allowed
-const CLOSE_DELAY_SECONDS = 7;
+// Seconds before the pop-up closes automatically
+const AUTO_CLOSE_SECONDS = 7;
+// Whether pressing Escape closes the pop-up immediately
+const ALLOW_ESCAPE = true;
+
 const DAILY_QUOTE_STORAGE_KEY = 'animelords_daily_quote_seen_utc';
 const DAILY_QUOTE_ALLOWED_PAGES = ['home', 'events', 'council', 'watching'];
 
@@ -162,8 +165,16 @@ const DAILY_QUOTE_ALLOWED_PAGES = ['home', 'events', 'council', 'watching'];
     });
   }
 
-  function showDailyQuoteModal(quote) {
+  function showDailyQuoteModal(quote, options) {
     if (document.getElementById('dailyQuoteModalOverlay')) return;
+
+    const opts = options || {};
+    const autoCloseSeconds = typeof opts.autoCloseSeconds === 'number'
+      ? opts.autoCloseSeconds
+      : AUTO_CLOSE_SECONDS;
+    const allowEscape = typeof opts.allowEscape === 'boolean'
+      ? opts.allowEscape
+      : ALLOW_ESCAPE;
 
     const previousFocus = document.activeElement;
     const backgroundTargets = getBackgroundElements();
@@ -174,6 +185,7 @@ const DAILY_QUOTE_ALLOWED_PAGES = ['home', 'events', 'council', 'watching'];
     overlay.setAttribute('role', 'dialog');
     overlay.setAttribute('aria-modal', 'true');
     overlay.setAttribute('aria-labelledby', 'dailyQuoteDialogTitle');
+    overlay.setAttribute('aria-describedby', 'dailyQuoteSrNote');
 
     const dialog = document.createElement('div');
     dialog.className = 'daily-quote-dialog';
@@ -184,11 +196,17 @@ const DAILY_QUOTE_ALLOWED_PAGES = ['home', 'events', 'council', 'watching'];
     title.className = 'daily-quote-dialog-title';
     title.textContent = 'Daily Quote';
 
+    const srNote = document.createElement('p');
+    srNote.id = 'dailyQuoteSrNote';
+    srNote.className = 'sr-only';
+    srNote.textContent = 'This message will close automatically';
+
     const blockquote = document.createElement('blockquote');
     blockquote.className = 'daily-quote-dialog-text';
     blockquote.textContent = `"${quote.text}"`;
 
     dialog.appendChild(title);
+    dialog.appendChild(srNote);
     dialog.appendChild(blockquote);
 
     if (quote.source) {
@@ -198,41 +216,145 @@ const DAILY_QUOTE_ALLOWED_PAGES = ['home', 'events', 'council', 'watching'];
       dialog.appendChild(cite);
     }
 
-    const actions = document.createElement('div');
-    actions.className = 'daily-quote-dialog-actions';
+    const totalMs = Math.max(0, Number(autoCloseSeconds) || 0) * 1000;
+
+    const statusBox = document.createElement('div');
+    statusBox.className = 'daily-quote-autoclose';
 
     const countdownEl = document.createElement('p');
     countdownEl.id = 'dailyQuoteCountdown';
     countdownEl.className = 'daily-quote-countdown';
-    countdownEl.setAttribute('aria-live', 'polite');
+    countdownEl.setAttribute('aria-hidden', 'true');
 
-    const closeBtn = document.createElement('button');
-    closeBtn.type = 'button';
-    closeBtn.id = 'dailyQuoteCloseBtn';
-    closeBtn.className = 'daily-quote-close';
-    closeBtn.textContent = 'Continue';
+    const progressTrack = document.createElement('div');
+    progressTrack.className = 'daily-quote-progress-track';
+    progressTrack.setAttribute('aria-hidden', 'true');
 
-    actions.appendChild(countdownEl);
-    actions.appendChild(closeBtn);
-    dialog.appendChild(actions);
+    const progressFill = document.createElement('div');
+    progressFill.className = 'daily-quote-progress-fill';
+    if (progressFill.style && typeof progressFill.style.setProperty === 'function') {
+      progressFill.style.setProperty('--daily-quote-duration', `${totalMs / 1000}s`);
+    }
+
+    progressTrack.appendChild(progressFill);
+    statusBox.appendChild(countdownEl);
+    statusBox.appendChild(progressTrack);
+    dialog.appendChild(statusBox);
     overlay.appendChild(dialog);
 
-    let remaining = Math.max(0, Number(CLOSE_DELAY_SECONDS) || 0);
-    let canClose = remaining === 0;
-    let timerId = null;
+    let remainingMs = totalMs;
+    let activeStartTime = null;
+    let closeTimerId = null;
+    let countdownTimerId = null;
+    let isClosed = false;
+    let isTouchInteraction = false;
+    let touchResetTimer = null;
+    let isInitialFocus = false;
 
-    function updateCountdownUi() {
-      if (remaining > 0) {
-        countdownEl.hidden = false;
-        countdownEl.textContent = `Close available in ${remaining}s`;
-        closeBtn.hidden = true;
-        closeBtn.disabled = true;
-      } else {
-        canClose = true;
-        countdownEl.hidden = true;
-        countdownEl.textContent = '';
-        closeBtn.hidden = false;
-        closeBtn.disabled = false;
+    const pauseReasons = {
+      hover: false,
+      press: false,
+      touch: false,
+      focus: false,
+      hidden: Boolean(document.hidden)
+    };
+
+    function isAnyPauseActive() {
+      return (
+        pauseReasons.hover ||
+        pauseReasons.press ||
+        pauseReasons.touch ||
+        pauseReasons.focus ||
+        pauseReasons.hidden
+      );
+    }
+
+    function updateCountdownText() {
+      const secondsLeft = Math.max(0, Math.ceil(remainingMs / 1000));
+      countdownEl.textContent = `Closing in ${secondsLeft}`;
+    }
+
+    function clearTimers() {
+      if (closeTimerId !== null) {
+        clearTimeout(closeTimerId);
+        closeTimerId = null;
+      }
+      if (countdownTimerId !== null) {
+        clearTimeout(countdownTimerId);
+        countdownTimerId = null;
+      }
+    }
+
+    function scheduleCountdownTick() {
+      if (isClosed || isAnyPauseActive() || remainingMs <= 0) return;
+
+      const msIntoSecond = remainingMs % 1000;
+      const stepMs = msIntoSecond > 0 ? msIntoSecond : 1000;
+
+      countdownTimerId = setTimeout(() => {
+        countdownTimerId = null;
+        if (isClosed || isAnyPauseActive()) return;
+
+        const now = Date.now();
+        const elapsed = activeStartTime !== null ? Math.max(0, now - activeStartTime) : stepMs;
+        activeStartTime = now;
+        remainingMs = Math.max(0, remainingMs - elapsed);
+
+        updateCountdownText();
+        if (remainingMs <= 0) {
+          closeModal();
+        } else {
+          scheduleCountdownTick();
+        }
+      }, stepMs);
+    }
+
+    function startTimers() {
+      if (isClosed || isAnyPauseActive()) return;
+      clearTimers();
+
+      if (remainingMs <= 0) {
+        closeModal();
+        return;
+      }
+
+      dialog.classList.remove('is-paused');
+      activeStartTime = Date.now();
+      updateCountdownText();
+
+      closeTimerId = setTimeout(() => {
+        closeTimerId = null;
+        remainingMs = 0;
+        closeModal();
+      }, remainingMs);
+
+      scheduleCountdownTick();
+    }
+
+    function pauseCountdown() {
+      if (isClosed || activeStartTime === null) {
+        dialog.classList.add('is-paused');
+        clearTimers();
+        return;
+      }
+      const elapsed = Math.max(0, Date.now() - activeStartTime);
+      remainingMs = Math.max(0, remainingMs - elapsed);
+      activeStartTime = null;
+      clearTimers();
+      dialog.classList.add('is-paused');
+      updateCountdownText();
+    }
+
+    function syncPauseState() {
+      if (isClosed) return;
+      if (isAnyPauseActive()) {
+        if (activeStartTime !== null || closeTimerId !== null) {
+          pauseCountdown();
+        } else {
+          dialog.classList.add('is-paused');
+        }
+      } else if (closeTimerId === null) {
+        startTimers();
       }
     }
 
@@ -243,38 +365,85 @@ const DAILY_QUOTE_ALLOWED_PAGES = ['home', 'events', 'council', 'watching'];
       return Array.from(nodes).filter(el => !el.hidden);
     }
 
-    function closeModal() {
-      if (!canClose) return;
-      if (timerId !== null) {
-        clearInterval(timerId);
-        timerId = null;
+    function onMouseEnter() {
+      if (isTouchInteraction) return;
+      pauseReasons.hover = true;
+      syncPauseState();
+    }
+
+    function onMouseLeave() {
+      pauseReasons.hover = false;
+      syncPauseState();
+    }
+
+    function onMouseDown() {
+      if (isTouchInteraction) return;
+      pauseReasons.press = true;
+      syncPauseState();
+    }
+
+    function onDocumentMouseUp() {
+      if (!pauseReasons.press) return;
+      pauseReasons.press = false;
+      syncPauseState();
+    }
+
+    function onTouchStart() {
+      if (touchResetTimer !== null) {
+        clearTimeout(touchResetTimer);
+        touchResetTimer = null;
       }
-      document.removeEventListener('keydown', onKeyDown, true);
-      document.body.classList.remove('modal-open');
-      setBackgroundInert(backgroundTargets, false);
-      if (overlay.parentNode) {
-        overlay.parentNode.removeChild(overlay);
+      isTouchInteraction = true;
+      pauseReasons.touch = true;
+      syncPauseState();
+    }
+
+    function onTouchEnd() {
+      pauseReasons.touch = false;
+      syncPauseState();
+      touchResetTimer = setTimeout(() => {
+        isTouchInteraction = false;
+        touchResetTimer = null;
+      }, 500);
+    }
+
+    function onFocusIn() {
+      if (isInitialFocus) return;
+      pauseReasons.focus = true;
+      syncPauseState();
+    }
+
+    function onFocusOut(e) {
+      if (!e || !e.relatedTarget || !dialog.contains(e.relatedTarget)) {
+        pauseReasons.focus = false;
+        syncPauseState();
       }
-      if (previousFocus && typeof previousFocus.focus === 'function' && document.contains(previousFocus)) {
-        previousFocus.focus();
-      }
+    }
+
+    function onVisibilityChange() {
+      pauseReasons.hidden = Boolean(document.hidden);
+      syncPauseState();
     }
 
     function onKeyDown(e) {
       if (e.key === 'Escape') {
         e.preventDefault();
         e.stopPropagation();
-        if (canClose) {
+        if (allowEscape) {
           closeModal();
         }
         return;
       }
 
       if (e.key === 'Tab') {
+        pauseReasons.focus = true;
+        syncPauseState();
         const focusables = getFocusableInside();
         if (focusables.length === 0) {
           e.preventDefault();
+          isInitialFocus = true;
           dialog.focus();
+          isInitialFocus = false;
           return;
         }
         const first = focusables[0];
@@ -291,38 +460,58 @@ const DAILY_QUOTE_ALLOWED_PAGES = ['home', 'events', 'council', 'watching'];
       }
     }
 
-    overlay.addEventListener('click', e => {
-      if (canClose && e.target === overlay) {
-        closeModal();
+    function closeModal() {
+      if (isClosed) return;
+      isClosed = true;
+      clearTimers();
+      if (touchResetTimer !== null) {
+        clearTimeout(touchResetTimer);
+        touchResetTimer = null;
       }
-    });
+      dialog.removeEventListener('mouseenter', onMouseEnter);
+      dialog.removeEventListener('mouseleave', onMouseLeave);
+      dialog.removeEventListener('mousedown', onMouseDown);
+      dialog.removeEventListener('touchstart', onTouchStart);
+      dialog.removeEventListener('touchend', onTouchEnd);
+      dialog.removeEventListener('touchcancel', onTouchEnd);
+      dialog.removeEventListener('focusin', onFocusIn);
+      dialog.removeEventListener('focusout', onFocusOut);
+      document.removeEventListener('mouseup', onDocumentMouseUp, true);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      document.removeEventListener('keydown', onKeyDown, true);
 
-    closeBtn.addEventListener('click', () => {
-      if (canClose) {
-        closeModal();
+      document.body.classList.remove('modal-open');
+      setBackgroundInert(backgroundTargets, false);
+      if (overlay.parentNode) {
+        overlay.parentNode.removeChild(overlay);
       }
-    });
+      if (previousFocus && typeof previousFocus.focus === 'function' && document.contains(previousFocus)) {
+        previousFocus.focus();
+      }
+    }
 
-    updateCountdownUi();
+    dialog.addEventListener('mouseenter', onMouseEnter);
+    dialog.addEventListener('mouseleave', onMouseLeave);
+    dialog.addEventListener('mousedown', onMouseDown);
+    dialog.addEventListener('touchstart', onTouchStart, { passive: true });
+    dialog.addEventListener('touchend', onTouchEnd, { passive: true });
+    dialog.addEventListener('touchcancel', onTouchEnd, { passive: true });
+    dialog.addEventListener('focusin', onFocusIn);
+    dialog.addEventListener('focusout', onFocusOut);
+    document.addEventListener('mouseup', onDocumentMouseUp, true);
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    document.addEventListener('keydown', onKeyDown, true);
+
+    updateCountdownText();
     setBackgroundInert(backgroundTargets, true);
     document.body.classList.add('modal-open');
     document.body.appendChild(overlay);
-    document.addEventListener('keydown', onKeyDown, true);
 
-    if (canClose) {
-      closeBtn.focus();
-    } else {
-      dialog.focus();
-      timerId = setInterval(() => {
-        remaining -= 1;
-        updateCountdownUi();
-        if (remaining <= 0) {
-          clearInterval(timerId);
-          timerId = null;
-          closeBtn.focus();
-        }
-      }, 1000);
-    }
+    isInitialFocus = true;
+    dialog.focus();
+    isInitialFocus = false;
+
+    syncPauseState();
   }
 
   async function initDailyQuote(nowOverride) {
@@ -360,10 +549,12 @@ const DAILY_QUOTE_ALLOWED_PAGES = ['home', 'events', 'council', 'watching'];
   }
 
   window.AnimeLordsDailyQuote = {
-    CLOSE_DELAY_SECONDS,
+    AUTO_CLOSE_SECONDS,
+    ALLOW_ESCAPE,
     DAILY_QUOTE_STORAGE_KEY,
     getUtcDayInfo,
     selectDailyQuote,
+    showDailyQuoteModal,
     initDailyQuote
   };
 
